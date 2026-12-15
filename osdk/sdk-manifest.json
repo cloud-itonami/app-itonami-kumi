@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kumi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKumi",
+  "ontologySha256": "ffff7fab9073e2884f114f3484c1d44c8ab3135d186af0d30e52257929db6072",
+  "ontologyMetadataSha256": "871af2e3b9a0cff835104e23b59606d52d5e29155d8c4bac784bb0f7abe415b7",
+  "sdkTreeSha256": "812a2edc3675dd8f4597a7af507c083698da4e988b274a99183a7e5b2e362909",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "14100409e1580fdf4b7577e8880224fe9ddba91ce40e691215429b6ac4ac62a8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "06f198c4631e6187e101792f8e1247bfc12448a59148b2d8352133610add4da2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ae5fbe622ea6a496836a8d06da9cbee912001a2520d11d5779ddb936daf09510"
+    },
+    {
+      "path": "sdk/ontology/actions/captureGraphSnapshot.ts",
+      "sha256": "3222a1c3bf53640c6375d3ecddcc4933c6b74e807bb464d43d54daa8e792a07f"
+    },
+    {
+      "path": "sdk/ontology/actions/computeJunkanRegime.ts",
+      "sha256": "a55bd913534b5c62c8fdbe95c912c0ea43d15fb24f0598e5fae6483621fc4540"
+    },
+    {
+      "path": "sdk/ontology/actions/establishCommunityTie.ts",
+      "sha256": "b1a00bf5eab4ddf278da274664dcf6eebc82958d29574cc53c387c7f1ed03406"
+    },
+    {
+      "path": "sdk/ontology/actions/generateKanameLeverage.ts",
+      "sha256": "88cc569a4ef22c6c3e0d2469e4213020ae46ae375c49b1afd0cf8e827829f66b"
+    },
+    {
+      "path": "sdk/ontology/actions/loadSeedCommunity.ts",
+      "sha256": "5ac55e1707006a8f5bedf677932db9e3326e1240e4f793e2c97e17961ac8bfe3"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCommunityUnit.ts",
+      "sha256": "cf2138c9e0daebe38c3d40e9a65dcc706c7db612b77c4fff3054786655c4a346"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "38929f2a698a3da6d005cb813f46ddc6e635e43d7c0ac32645b84146c038072e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "295480c99c37bbbf0bdb277c4f63b2fd60a970dd758d1736a7efa09970b5b421"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunityTie.ts",
+      "sha256": "639a01c46a5557e8ef54defcc0d0a593ce50870787558bbf1e202074df4f1783"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunityUnit.ts",
+      "sha256": "9bc9da473c654a2265354ea83e78afefe79b5faa2c4a1051ffdf852a6fe63e80"
+    },
+    {
+      "path": "sdk/ontology/objects/GraphSnapshot.ts",
+      "sha256": "f246ef0ed4b825be8fbc135bdeb7edfad56b048fdd8ec14303f65e9e065e6486"
+    },
+    {
+      "path": "sdk/ontology/objects/JunkanRegime.ts",
+      "sha256": "bab7a0ccec41eac6db9958338f224ba615b51ac16a256af6a42f148be65fc593"
+    },
+    {
+      "path": "sdk/ontology/objects/KanameLeverageRead.ts",
+      "sha256": "e7c8182af5a4e57aaf2b670349c6258d9e58caaef155c12bcbc92ee4e3c74eef"
+    },
+    {
+      "path": "sdk/ontology/objects/SeedCommunity.ts",
+      "sha256": "e262f2f16238f41c31433f9d086e41582870c8ca6a415e4b722925de1d7cb19e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

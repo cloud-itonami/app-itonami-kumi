@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kumi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kumicommunitygraph.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kumi")
+  (:iri-base "https://itonami.cloud/ns/kumi-community-graph#")
+
+  (class :kumi-community-graph/CommunityUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:primary-key :kumi-community-graph/entityId)
+    (:required [:kumi-community-graph/entityId :kumi-community-graph/communityName :kumi-community-graph/communityCategory :kumi-community-graph/jurisdictionScope :kumi-community-graph/isExternal :kumi-community-graph/registeredAt :kumi-community-graph/tieId :kumi-community-graph/seedId])
+    (:invariant "isExternal must always be true; no individual-person identity may be stored on this object.")
+    (:meaning "Enforces that every CommunityUnit represents a collective organization or community, never an individual person."))
+
+  (class :kumi-community-graph/CommunityTie
+    (:extends [:kotoba/Resource])
+    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:primary-key :kumi-community-graph/tieId)
+    (:required [:kumi-community-graph/tieId :kumi-community-graph/tieType :kumi-community-graph/tieWeight :kumi-community-graph/tieDirection :kumi-community-graph/establishedAt :kumi-community-graph/isVerified :kumi-community-graph/entityId])
+    (:invariant "tieType must be one of: follows, depends-on, influences.")
+    (:meaning "Guarantees that every CommunityTie carries exactly one of the three allowed edge types."))
+
+  (class :kumi-community-graph/JunkanRegime
+    (:extends [:kotoba/Resource])
+    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:primary-key :kumi-community-graph/regimeId)
+    (:required [:kumi-community-graph/regimeId :kumi-community-graph/regimeLabel :kumi-community-graph/loopScore :kumi-community-graph/feedbackCount :kumi-community-graph/computedAt :kumi-community-graph/isTransitioning :kumi-community-graph/snapshotId])
+    (:invariant "computedAt is set once at creation; no property may be updated after initial write.")
+    (:meaning "Ensures that JunkanRegime records are read-only computed artifacts, never mutated after creation."))
+
+  (class :kumi-community-graph/KanameLeverageRead
+    (:extends [:kotoba/Resource])
+    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:primary-key :kumi-community-graph/leverageId)
+    (:required [:kumi-community-graph/leverageId :kumi-community-graph/leverageScore :kumi-community-graph/mirrorDepth :kumi-community-graph/influenceReach :kumi-community-graph/computedAt :kumi-community-graph/isCouncilGated :kumi-community-graph/snapshotId])
+    (:invariant "isCouncilGated must be true for all leverage reads until Council approval is recorded.")
+    (:meaning "Enforces that KanameLeverageRead access is gated by Council approval for R1+ domain-observatory membership."))
+
+  (class :kumi-community-graph/GraphSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:primary-key :kumi-community-graph/snapshotId)
+    (:required [:kumi-community-graph/snapshotId :kumi-community-graph/snapshotTimestamp :kumi-community-graph/nodeCount :kumi-community-graph/edgeCount :kumi-community-graph/snapshotLabel])
+    (:invariant "nodeCount and edgeCount must reflect the graph state at snapshotTimestamp; no mutation after capture.")
+    (:meaning "Guarantees that GraphSnapshot records are immutable and internally consistent."))
+
+  (class :kumi-community-graph/SeedCommunity
+    (:extends [:kotoba/Resource])
+    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:primary-key :kumi-community-graph/seedId)
+    (:required [:kumi-community-graph/seedId :kumi-community-graph/seedName :kumi-community-graph/seedCategory :kumi-community-graph/initialTieCount :kumi-community-graph/loadedAt :kumi-community-graph/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A seed community record from data/seed-communities.kotoba.edn used to bootstrap the kumi graph."))
+
+  (relation :kumi-community-graph/communityHasTie
+    (:from :kumi-community-graph/CommunityUnit)
+    (:to :kumi-community-graph/CommunityTie)
+    (:foreign-key :kumi-community-graph/entityId))
+
+  (relation :kumi-community-graph/tieConnectsTo
+    (:from :kumi-community-graph/CommunityTie)
+    (:to :kumi-community-graph/CommunityUnit)
+    (:foreign-key :kumi-community-graph/tieId))
+
+  (relation :kumi-community-graph/graphYieldsRegime
+    (:from :kumi-community-graph/GraphSnapshot)
+    (:to :kumi-community-graph/JunkanRegime)
+    (:foreign-key :kumi-community-graph/snapshotId))
+
+  (relation :kumi-community-graph/snapshotEnablesLeverage
+    (:from :kumi-community-graph/GraphSnapshot)
+    (:to :kumi-community-graph/KanameLeverageRead)
+    (:foreign-key :kumi-community-graph/snapshotId))
+
+  (relation :kumi-community-graph/seedPopulatesUnit
+    (:from :kumi-community-graph/SeedCommunity)
+    (:to :kumi-community-graph/CommunityUnit)
+    (:foreign-key :kumi-community-graph/seedId))
+
+  (action :kumi-community-graph/register-community-unit
+    (:target :kumi-community-graph/CommunityUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new external community or organization unit as a node in the kumi graph."))
+
+  (action :kumi-community-graph/establish-community-tie
+    (:target :kumi-community-graph/CommunityTie)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a typed edge (follows, depends-on, or influences) between two community units."))
+
+  (action :kumi-community-graph/compute-junkan-regime
+    (:target :kumi-community-graph/JunkanRegime)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a read-only computation of the junkan loop regime from the current graph state."))
+
+  (action :kumi-community-graph/generate-kaname-leverage
+    (:target :kumi-community-graph/KanameLeverageRead)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a kaname-compatible leverage read over the power-mirror lineage from the community graph."))
+
+  (action :kumi-community-graph/capture-graph-snapshot
+    (:target :kumi-community-graph/GraphSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Take an immutable point-in-time snapshot of the kumi community-entity graph for audit and reproducibility."))
+
+  (action :kumi-community-graph/load-seed-community
+    (:target :kumi-community-graph/SeedCommunity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Load a seed community record from seed-communities.kotoba.edn into the graph bootstrap."))
+
+)
