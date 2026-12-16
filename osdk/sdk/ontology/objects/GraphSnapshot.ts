@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JunkanRegime } from './JunkanRegime.js';
-import type { KanameLeverageRead } from './KanameLeverageRead.js';
+import type { CommunityUnit } from './CommunityUnit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,50 @@ import type {
 
 export namespace GraphSnapshot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capturedTimestamp'
     | 'createdAt'
+    | 'digestHash'
     | 'edgeCount'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'snapshotId'
-    | 'snapshotLabel'
-    | 'snapshotTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly derivedRegimes: JunkanRegime.ObjectSet;
-    readonly leverageReads: KanameLeverageRead.ObjectSet;
+    readonly capturedUnits: CommunityUnit.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedTimestamp'
+     */
+    readonly capturedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DigestHash'
+     */
+    readonly digestHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +94,21 @@ export namespace GraphSnapshot {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SnapshotId'
      */
     readonly snapshotId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotLabel'
-     */
-    readonly snapshotLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotTimestamp'
-     */
-    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +151,8 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
     strictProps: GraphSnapshot.StrictProps;
     requiredProps: 'snapshotId';
     apiName: 'GraphSnapshot';
-    description: 'An immutable point-in-time snapshot of the kumi community-entity graph, used for reproducibility and audit.';
-    displayName: '写し — Graph Snapshot';
+    description: 'An immutable point-in-time capture of the community-entity graph for audit and replay.';
+    displayName: 'Graph Snapshot';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +160,13 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedRegimes: $ObjectMetadata.Link<JunkanRegime, true>;
-      leverageReads: $ObjectMetadata.Link<KanameLeverageRead, true>;
+      capturedUnits: $ObjectMetadata.Link<CommunityUnit, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'snapshotId';
@@ -157,9 +175,27 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedTimestamp'
+       */
+      capturedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DigestHash'
+       */
+      digestHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +229,21 @@ export interface GraphSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SnapshotId'
        */
       snapshotId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotLabel'
-       */
-      snapshotLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotTimestamp'
-       */
-      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

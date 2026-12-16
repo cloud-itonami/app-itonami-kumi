@@ -14,9 +14,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CommunityTie,
   CommunityUnit,
+  RepositoryAnchor,
   GraphSnapshot,
   JunkanRegime,
   KanameLeverageRead,
+  SekaiShushuDomain,
   SeedCommunity,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace establishCommunityTie {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,10 +35,10 @@ export namespace establishCommunityTie {
       nullable: true;
       type: 'string';
     };
-    establishedAt: {
-      displayName: 'EstablishedAt';
+    establishedTimestamp: {
+      displayName: 'EstablishedTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     executionMode: {
@@ -47,17 +53,29 @@ export namespace establishCommunityTie {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reciprocalFlag: {
+      displayName: 'ReciprocalFlag';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    tieDirection: {
-      displayName: 'TieDirection';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    strength: {
+      displayName: 'Strength';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     tieId: {
       displayName: 'TieId';
@@ -70,12 +88,6 @@ export namespace establishCommunityTie {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    tieWeight: {
-      displayName: 'TieWeight';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace establishCommunityTie {
   };
 
   /**
-   * Create a typed edge (follows, depends-on, or influences) between two community units.
+   * Create a typed edge (follows/depends-on/influences) between two community units.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly establishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly establishedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tieDirection: ActionParam.PrimitiveType<'string'>;
+    readonly reciprocalFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly strength: ActionParam.PrimitiveType<'double'>;
 
     readonly tieId: ActionParam.PrimitiveType<'string'>;
 
     readonly tieType: ActionParam.PrimitiveType<'string'>;
-
-    readonly tieWeight: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace establishCommunityTie {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a typed edge (follows, depends-on, or influences) between two community units.
+     * Create a typed edge (follows/depends-on/influences) between two community units.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: establishCommunityTie.Params,
@@ -140,30 +156,32 @@ export namespace establishCommunityTie {
 }
 
 /**
- * Create a typed edge (follows, depends-on, or influences) between two community units.
+ * Create a typed edge (follows/depends-on/influences) between two community units.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} [entityId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [establishedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} establishedTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} tieDirection
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [reciprocalFlag]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} strength
  * @param {ActionParam.PrimitiveType<"string">} tieId
  * @param {ActionParam.PrimitiveType<"string">} tieType
- * @param {ActionParam.PrimitiveType<"double">} tieWeight
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface establishCommunityTie extends ActionDefinition<establishCommunityTie.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'establishCommunityTie';
-    description: 'Create a typed edge (follows, depends-on, or influences) between two community units.';
+    description: 'Create a typed edge (follows/depends-on/influences) between two community units.';
     displayName: 'Establish Community Tie';
     modifiedEntities: {
       CommunityTie: {

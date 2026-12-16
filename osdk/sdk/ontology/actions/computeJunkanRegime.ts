@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeJunkanRegime {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    computedAt: {
-      displayName: 'ComputedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    computedTimestamp: {
+      displayName: 'ComputedTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -29,17 +35,17 @@ export namespace computeJunkanRegime {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    feedbackCount: {
-      displayName: 'FeedbackCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -47,8 +53,8 @@ export namespace computeJunkanRegime {
       nullable: false;
       type: 'string';
     };
-    isTransitioning: {
-      displayName: 'IsTransitioning';
+    isStale: {
+      displayName: 'IsStale';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -58,6 +64,12 @@ export namespace computeJunkanRegime {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     regimeId: {
       displayName: 'RegimeId';
@@ -71,8 +83,8 @@ export namespace computeJunkanRegime {
       nullable: false;
       type: 'string';
     };
-    snapshotId: {
-      displayName: 'SnapshotId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace computeJunkanRegime {
   };
 
   /**
-   * Trigger a read-only computation of the junkan loop regime from the current graph state.
+   * Compute a loop-regime read (virtuous/vicious/neutral/transitioning) for a community subgraph.
    */
   export interface Params {
-    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly feedbackCount: ActionParam.PrimitiveType<'integer'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTransitioning?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isStale?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly loopScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly regimeId: ActionParam.PrimitiveType<'string'>;
 
     readonly regimeLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly snapshotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace computeJunkanRegime {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a read-only computation of the junkan loop regime from the current graph state.
+     * Compute a loop-regime read (virtuous/vicious/neutral/transitioning) for a community subgraph.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeJunkanRegime.Params,
@@ -140,30 +156,32 @@ export namespace computeJunkanRegime {
 }
 
 /**
- * Trigger a read-only computation of the junkan loop regime from the current graph state.
+ * Compute a loop-regime read (virtuous/vicious/neutral/transitioning) for a community subgraph.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} computedTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} feedbackCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTransitioning]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isStale]
  * @param {ActionParam.PrimitiveType<"double">} loopScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} regimeId
  * @param {ActionParam.PrimitiveType<"string">} regimeLabel
- * @param {ActionParam.PrimitiveType<"string">} [snapshotId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeJunkanRegime extends ActionDefinition<computeJunkanRegime.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeJunkanRegime';
-    description: 'Trigger a read-only computation of the junkan loop regime from the current graph state.';
+    description: 'Compute a loop-regime read (virtuous/vicious/neutral/transitioning) for a community subgraph.';
     displayName: 'Compute Junkan Regime';
     modifiedEntities: {
       JunkanRegime: {

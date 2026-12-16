@@ -17,26 +17,33 @@ import type {
 
 export namespace CommunityTie {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'establishedAt'
+    | 'establishedTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'tieDirection'
+    | 'ontologyVerificationState'
+    | 'reciprocalFlag'
+    | 'repositoryAnchorId'
+    | 'strength'
     | 'tieId'
     | 'tieType'
-    | 'tieWeight'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceCommunity: $SingleLinkAccessor<CommunityUnit>;
-    readonly targetCommunity: CommunityUnit.ObjectSet;
+    readonly sourceUnit: $SingleLinkAccessor<CommunityUnit>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +65,9 @@ export namespace CommunityTie {
     /**
      *   property status: active
      *
-     *   display name: 'EstablishedAt'
+     *   display name: 'EstablishedTimestamp'
      */
-    readonly establishedAt: $PropType['timestamp'] | undefined;
+    readonly establishedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +83,27 @@ export namespace CommunityTie {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TieDirection'
+     *   display name: 'ReciprocalFlag'
      */
-    readonly tieDirection: $PropType['string'] | undefined;
+    readonly reciprocalFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Strength'
+     */
+    readonly strength: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -97,12 +116,6 @@ export namespace CommunityTie {
      *   display name: 'TieType'
      */
     readonly tieType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TieWeight'
-     */
-    readonly tieWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +159,7 @@ export interface CommunityTie extends $ObjectTypeDefinition {
     requiredProps: 'tieId';
     apiName: 'CommunityTie';
     description: 'An edge connecting two community units, typed as follows, depends-on, or influences.';
-    displayName: '縁 — Community Tie';
+    displayName: 'Community Tie';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,19 +167,24 @@ export interface CommunityTie extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceCommunity: $ObjectMetadata.Link<CommunityUnit, false>;
-      targetCommunity: $ObjectMetadata.Link<CommunityUnit, true>;
+      sourceUnit: $ObjectMetadata.Link<CommunityUnit, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'tieId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,9 +206,9 @@ export interface CommunityTie extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstablishedAt'
+       *   display name: 'EstablishedTimestamp'
        */
-      establishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      establishedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +224,27 @@ export interface CommunityTie extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TieDirection'
+       *   display name: 'ReciprocalFlag'
        */
-      tieDirection: $PropertyDef<'string', 'nullable', 'single'>;
+      reciprocalFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Strength'
+       */
+      strength: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +257,6 @@ export interface CommunityTie extends $ObjectTypeDefinition {
        *   display name: 'TieType'
        */
       tieType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TieWeight'
-       */
-      tieWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,76 +34,120 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kumi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objCommunityUnit = defineObject({
   apiName: "CommunityUnit",
-  displayName: "組 — Community Unit",
-  pluralDisplayName: "組 — Community Units",
-  description: "A public-role community or organization unit (never an individual person) that serves as a node in the kumi graph.",
+  displayName: "Community Unit",
+  pluralDisplayName: "Community Units",
+  description: "A political, religious, cultural, historical, sports, civic-neighborhood, or labor community modeled as an organizational unit (never an individual person).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    communityName: str(),
-    communityCategory: str(),
-    jurisdictionScope: str(),
-    isExternal: bool(),
-    registeredAt: ts(),
-    tieId: str(),
+    unitName: str(),
+    category: str(),
+    isicCode: str(),
+    registrationTimestamp: ts(),
+    activeFlag: bool(),
     seedId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    snapshotId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,8 +155,8 @@ export const objCommunityUnit = defineObject({
 
 export const objCommunityTie = defineObject({
   apiName: "CommunityTie",
-  displayName: "縁 — Community Tie",
-  pluralDisplayName: "縁 — Community Ties",
+  displayName: "Community Tie",
+  pluralDisplayName: "Community Ties",
   description: "An edge connecting two community units, typed as follows, depends-on, or influences.",
   primaryKeyPropertyApiName: "tieId",
   titlePropertyApiName: "tieId",
@@ -117,15 +164,17 @@ export const objCommunityTie = defineObject({
   properties: {
     tieId: str(),
     tieType: str(),
-    tieWeight: dbl(),
-    tieDirection: str(),
-    establishedAt: ts(),
-    isVerified: bool(),
+    strength: dbl(),
+    establishedTimestamp: ts(),
+    reciprocalFlag: bool(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,9 +182,9 @@ export const objCommunityTie = defineObject({
 
 export const objJunkanRegime = defineObject({
   apiName: "JunkanRegime",
-  displayName: "循環 — Junkan Loop Regime",
-  pluralDisplayName: "循環 — Junkan Loop Regimes",
-  description: "A computed read-only regime classification (好循環 virtuous, 悪循環 vicious, neutral, or transitioning) derived from the aggregate stock/flow dynamics of connected community units.",
+  displayName: "Junkan 循環 Regime",
+  pluralDisplayName: "Junkan 循環 Regimes",
+  description: "Computed loop-regime read for a community subgraph: virtuous (好循環), vicious (悪循環), neutral, or transitioning.",
   primaryKeyPropertyApiName: "regimeId",
   titlePropertyApiName: "regimeId",
   implementsInterfaces: interfaceMapping,
@@ -143,14 +192,16 @@ export const objJunkanRegime = defineObject({
     regimeId: str(),
     regimeLabel: str(),
     loopScore: dbl(),
-    feedbackCount: int(),
-    computedAt: ts(),
-    isTransitioning: bool(),
-    snapshotId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    computedTimestamp: ts(),
+    isStale: bool(),
+    entityId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,47 +209,26 @@ export const objJunkanRegime = defineObject({
 
 export const objKanameLeverageRead = defineObject({
   apiName: "KanameLeverageRead",
-  displayName: "要 — Kaname Leverage Read",
-  pluralDisplayName: "要 — Kaname Leverage Reads",
-  description: "A kaname-compatible leverage read over the power-mirror lineage, computed on read only from the kumi community graph.",
+  displayName: "Kaname 要 Leverage Read",
+  pluralDisplayName: "Kaname 要 Leverage Reads",
+  description: "A kaname-compatible leverage read over the power-mirror lineage, computed on read only for a community unit.",
   primaryKeyPropertyApiName: "leverageId",
   titlePropertyApiName: "leverageId",
   implementsInterfaces: interfaceMapping,
   properties: {
     leverageId: str(),
     leverageScore: dbl(),
-    mirrorDepth: int(),
-    influenceReach: int(),
-    computedAt: ts(),
-    isCouncilGated: bool(),
-    snapshotId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGraphSnapshot = defineObject({
-  apiName: "GraphSnapshot",
-  displayName: "写し — Graph Snapshot",
-  pluralDisplayName: "写し — Graph Snapshots",
-  description: "An immutable point-in-time snapshot of the kumi community-entity graph, used for reproducibility and audit.",
-  primaryKeyPropertyApiName: "snapshotId",
-  titlePropertyApiName: "snapshotId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    snapshotId: str(),
-    snapshotTimestamp: ts(),
-    nodeCount: int(),
-    edgeCount: int(),
-    snapshotLabel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    powerMirrorDepth: int(),
+    computedTimestamp: ts(),
+    councilGated: bool(),
+    entityId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,30 +236,58 @@ export const objGraphSnapshot = defineObject({
 
 export const objSeedCommunity = defineObject({
   apiName: "SeedCommunity",
-  displayName: "種 — Seed Community",
-  pluralDisplayName: "種 — Seed Communitys",
-  description: "A seed community record from data/seed-communities.kotoba.edn used to bootstrap the kumi graph.",
+  displayName: "Seed Community",
+  pluralDisplayName: "Seed Communitys",
+  description: "A seed-data record loaded from data/seed-communities.kotoba.edn for bootstrapping the community graph.",
   primaryKeyPropertyApiName: "seedId",
   titlePropertyApiName: "seedId",
   implementsInterfaces: interfaceMapping,
   properties: {
     seedId: str(),
-    seedName: str(),
-    seedCategory: str(),
-    initialTieCount: int(),
-    loadedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceFile: str(),
+    unitCount: int(),
+    loadedTimestamp: ts(),
+    validationPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCommunityHasTie = defineLink({
-  apiName: "communityHasTie",
+export const objGraphSnapshot = defineObject({
+  apiName: "GraphSnapshot",
+  displayName: "Graph Snapshot",
+  pluralDisplayName: "Graph Snapshots",
+  description: "An immutable point-in-time capture of the community-entity graph for audit and replay.",
+  primaryKeyPropertyApiName: "snapshotId",
+  titlePropertyApiName: "snapshotId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    snapshotId: str(),
+    nodeCount: int(),
+    edgeCount: int(),
+    capturedTimestamp: ts(),
+    digestHash: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCommunityUnitHasTie = defineLink({
+  apiName: "communityUnitHasTie",
   one: {
     object: objCommunityUnit,
     metadata: {
@@ -242,65 +300,42 @@ export const linkCommunityHasTie = defineLink({
   toMany: {
     object: objCommunityTie,
     metadata: {
-      apiName: "sourceCommunity",
-      displayName: "sourceCommunity",
-      pluralDisplayName: "sourceCommunity",
+      apiName: "sourceUnit",
+      displayName: "sourceUnit",
+      pluralDisplayName: "sourceUnit",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTieConnectsTo = defineLink({
-  apiName: "tieConnectsTo",
+export const linkCommunityUnitHasRegime = defineLink({
+  apiName: "communityUnitHasRegime",
   one: {
-    object: objCommunityTie,
-    metadata: {
-      apiName: "targetCommunity",
-      displayName: "targetCommunity",
-      pluralDisplayName: "targetCommunity",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objCommunityUnit,
     metadata: {
-      apiName: "connectingTies",
-      displayName: "connectingTies",
-      pluralDisplayName: "connectingTies",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "tieId",
-});
-
-export const linkGraphYieldsRegime = defineLink({
-  apiName: "graphYieldsRegime",
-  one: {
-    object: objGraphSnapshot,
-    metadata: {
-      apiName: "derivedRegimes",
-      displayName: "derivedRegimes",
-      pluralDisplayName: "derivedRegimes",
+      apiName: "regimeReads",
+      displayName: "regimeReads",
+      pluralDisplayName: "regimeReads",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objJunkanRegime,
     metadata: {
-      apiName: "sourceSnapshot",
-      displayName: "sourceSnapshot",
-      pluralDisplayName: "sourceSnapshot",
+      apiName: "subjectUnit",
+      displayName: "subjectUnit",
+      pluralDisplayName: "subjectUnit",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "snapshotId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSnapshotEnablesLeverage = defineLink({
-  apiName: "snapshotEnablesLeverage",
+export const linkCommunityUnitHasLeverage = defineLink({
+  apiName: "communityUnitHasLeverage",
   one: {
-    object: objGraphSnapshot,
+    object: objCommunityUnit,
     metadata: {
       apiName: "leverageReads",
       displayName: "leverageReads",
@@ -311,49 +346,118 @@ export const linkSnapshotEnablesLeverage = defineLink({
   toMany: {
     object: objKanameLeverageRead,
     metadata: {
-      apiName: "sourceSnapshot",
-      displayName: "sourceSnapshot",
-      pluralDisplayName: "sourceSnapshot",
+      apiName: "subjectUnit",
+      displayName: "subjectUnit",
+      pluralDisplayName: "subjectUnit",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "snapshotId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSeedPopulatesUnit = defineLink({
-  apiName: "seedPopulatesUnit",
+export const linkSeedCommunityDefinesUnit = defineLink({
+  apiName: "seedCommunityDefinesUnit",
   one: {
     object: objSeedCommunity,
     metadata: {
-      apiName: "seededUnits",
-      displayName: "seededUnits",
-      pluralDisplayName: "seededUnits",
+      apiName: "definedUnits",
+      displayName: "definedUnits",
+      pluralDisplayName: "definedUnits",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCommunityUnit,
     metadata: {
-      apiName: "originSeed",
-      displayName: "originSeed",
-      pluralDisplayName: "originSeed",
+      apiName: "sourceSeed",
+      displayName: "sourceSeed",
+      pluralDisplayName: "sourceSeed",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "seedId",
 });
 
+export const linkGraphSnapshotCapturesUnit = defineLink({
+  apiName: "graphSnapshotCapturesUnit",
+  one: {
+    object: objGraphSnapshot,
+    metadata: {
+      apiName: "capturedUnits",
+      displayName: "capturedUnits",
+      pluralDisplayName: "capturedUnits",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityUnit,
+    metadata: {
+      apiName: "snapshotRecord",
+      displayName: "snapshotRecord",
+      pluralDisplayName: "snapshotRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "snapshotId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kumiCommunityGraphToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kumiCommunityGraphGovernedRecords",
+      displayName: "kumiCommunityGraphGovernedRecords",
+      pluralDisplayName: "kumiCommunityGraphGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityUnit,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kumiCommunityGraphToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kumiCommunityGraphDomainItems",
+      displayName: "kumiCommunityGraphDomainItems",
+      pluralDisplayName: "kumiCommunityGraphDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityUnit,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterCommunityUnit = defineCreateObjectAction({
   objectType: objCommunityUnit,
   apiName: "register-community-unit",
   displayName: "Register Community Unit",
-  description: "Register a new external community or organization unit as a node in the kumi graph.",
+  description: "Create a new community unit node in the graph with category and ISIC classification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    communityName: reqStr(),
-    communityCategory: reqStr(),
-    jurisdictionScope: reqStr(),
+    unitName: reqStr(),
+    category: reqStr(),
+    isicCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,13 +470,13 @@ export const actionEstablishCommunityTie = defineCreateObjectAction({
   objectType: objCommunityTie,
   apiName: "establish-community-tie",
   displayName: "Establish Community Tie",
-  description: "Create a typed edge (follows, depends-on, or influences) between two community units.",
+  description: "Create a typed edge (follows/depends-on/influences) between two community units.",
   status: "active",
   parameterConfiguration: {
     tieId: reqStr(),
     tieType: reqStr(),
-    tieWeight: reqDbl(),
-    tieDirection: reqStr(),
+    strength: reqDbl(),
+    establishedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -385,13 +489,13 @@ export const actionComputeJunkanRegime = defineCreateObjectAction({
   objectType: objJunkanRegime,
   apiName: "compute-junkan-regime",
   displayName: "Compute Junkan Regime",
-  description: "Trigger a read-only computation of the junkan loop regime from the current graph state.",
+  description: "Compute a loop-regime read (virtuous/vicious/neutral/transitioning) for a community subgraph.",
   status: "active",
   parameterConfiguration: {
     regimeId: reqStr(),
     regimeLabel: reqStr(),
     loopScore: reqDbl(),
-    feedbackCount: reqInt(),
+    computedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -403,33 +507,14 @@ export const actionComputeJunkanRegime = defineCreateObjectAction({
 export const actionGenerateKanameLeverage = defineCreateObjectAction({
   objectType: objKanameLeverageRead,
   apiName: "generate-kaname-leverage",
-  displayName: "Generate Kaname Leverage Read",
-  description: "Produce a kaname-compatible leverage read over the power-mirror lineage from the community graph.",
+  displayName: "Generate Kaname Leverage",
+  description: "Produce a kaname-compatible leverage read over the power-mirror lineage for a community unit.",
   status: "active",
   parameterConfiguration: {
     leverageId: reqStr(),
     leverageScore: reqDbl(),
-    mirrorDepth: reqInt(),
-    influenceReach: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCaptureGraphSnapshot = defineCreateObjectAction({
-  objectType: objGraphSnapshot,
-  apiName: "capture-graph-snapshot",
-  displayName: "Capture Graph Snapshot",
-  description: "Take an immutable point-in-time snapshot of the kumi community-entity graph for audit and reproducibility.",
-  status: "active",
-  parameterConfiguration: {
-    snapshotId: reqStr(),
-    snapshotTimestamp: reqTs(),
-    nodeCount: reqInt(),
-    edgeCount: reqInt(),
+    powerMirrorDepth: reqInt(),
+    computedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -442,13 +527,32 @@ export const actionLoadSeedCommunity = defineCreateObjectAction({
   objectType: objSeedCommunity,
   apiName: "load-seed-community",
   displayName: "Load Seed Community",
-  description: "Load a seed community record from seed-communities.kotoba.edn into the graph bootstrap.",
+  description: "Ingest a seed EDN file to bootstrap community units into the graph.",
   status: "active",
   parameterConfiguration: {
     seedId: reqStr(),
-    seedName: reqStr(),
-    seedCategory: reqStr(),
-    initialTieCount: reqInt(),
+    sourceFile: reqStr(),
+    unitCount: reqInt(),
+    loadedTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCaptureGraphSnapshot = defineCreateObjectAction({
+  objectType: objGraphSnapshot,
+  apiName: "capture-graph-snapshot",
+  displayName: "Capture Graph Snapshot",
+  description: "Capture an immutable point-in-time snapshot of the full community-entity graph.",
+  status: "active",
+  parameterConfiguration: {
+    snapshotId: reqStr(),
+    nodeCount: reqInt(),
+    edgeCount: reqInt(),
+    capturedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

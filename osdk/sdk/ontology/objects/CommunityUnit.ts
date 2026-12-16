@@ -2,7 +2,12 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CommunityTie } from './CommunityTie.js';
+import type { JunkanRegime } from './JunkanRegime.js';
+import type { KanameLeverageRead } from './KanameLeverageRead.js';
 import type { SeedCommunity } from './SeedCommunity.js';
+import type { GraphSnapshot } from './GraphSnapshot.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,40 +23,53 @@ import type {
 
 export namespace CommunityUnit {
   export type PropertyKeys =
-    | 'communityCategory'
-    | 'communityName'
+    | 'activeFlag'
+    | 'canonicalTargetId'
+    | 'category'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExternal'
-    | 'jurisdictionScope'
-    | 'registeredAt'
+    | 'isicCode'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'seedId'
-    | 'tieId'
+    | 'snapshotId'
+    | 'unitName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly connectingTies: $SingleLinkAccessor<CommunityTie>;
-    readonly originSeed: $SingleLinkAccessor<SeedCommunity>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly leverageReads: KanameLeverageRead.ObjectSet;
     readonly outgoingTies: CommunityTie.ObjectSet;
+    readonly regimeReads: JunkanRegime.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly snapshotRecord: $SingleLinkAccessor<GraphSnapshot>;
+    readonly sourceSeed: $SingleLinkAccessor<SeedCommunity>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommunityCategory'
+     *   display name: 'ActiveFlag'
      */
-    readonly communityCategory: $PropType['string'] | undefined;
+    readonly activeFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommunityName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly communityName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Category'
+     */
+    readonly category: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,21 +103,27 @@ export namespace CommunityUnit {
     /**
      *   property status: active
      *
-     *   display name: 'IsExternal'
+     *   display name: 'IsicCode'
      */
-    readonly isExternal: $PropType['boolean'] | undefined;
+    readonly isicCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionScope'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionScope: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,9 +133,15 @@ export namespace CommunityUnit {
     /**
      *   property status: active
      *
-     *   display name: 'TieId'
+     *   display name: 'SnapshotId'
      */
-    readonly tieId: $PropType['string'] | undefined;
+    readonly snapshotId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitName'
+     */
+    readonly unitName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -154,8 +184,8 @@ export interface CommunityUnit extends $ObjectTypeDefinition {
     strictProps: CommunityUnit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunityUnit';
-    description: 'A public-role community or organization unit (never an individual person) that serves as a node in the kumi graph.';
-    displayName: '組 — Community Unit';
+    description: 'A political, religious, cultural, historical, sports, civic-neighborhood, or labor community modeled as an organizational unit (never an individual person).';
+    displayName: 'Community Unit';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -163,15 +193,19 @@ export interface CommunityUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      connectingTies: $ObjectMetadata.Link<CommunityTie, false>;
-      originSeed: $ObjectMetadata.Link<SeedCommunity, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      leverageReads: $ObjectMetadata.Link<KanameLeverageRead, true>;
       outgoingTies: $ObjectMetadata.Link<CommunityTie, true>;
+      regimeReads: $ObjectMetadata.Link<JunkanRegime, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      snapshotRecord: $ObjectMetadata.Link<GraphSnapshot, false>;
+      sourceSeed: $ObjectMetadata.Link<SeedCommunity, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,15 +214,21 @@ export interface CommunityUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommunityCategory'
+       *   display name: 'ActiveFlag'
        */
-      communityCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommunityName'
+       *   display name: 'CanonicalTargetId'
        */
-      communityName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Category'
+       */
+      category: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +262,27 @@ export interface CommunityUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExternal'
+       *   display name: 'IsicCode'
        */
-      isExternal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionScope'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RegistrationTimestamp'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,9 +292,15 @@ export interface CommunityUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TieId'
+       *   display name: 'SnapshotId'
        */
-      tieId: $PropertyDef<'string', 'nullable', 'single'>;
+      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitName'
+       */
+      unitName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
