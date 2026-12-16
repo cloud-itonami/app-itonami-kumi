@@ -17,24 +17,32 @@ import type {
 
 export namespace SeedCommunity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'initialTieCount'
-    | 'isActive'
-    | 'loadedAt'
-    | 'seedCategory'
+    | 'loadedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'seedId'
-    | 'seedName'
+    | 'sourceFile'
+    | 'unitCount'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'validationPassed';
 
   export interface Links {
-    readonly seededUnits: CommunityUnit.ObjectSet;
+    readonly definedUnits: CommunityUnit.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,27 +70,21 @@ export namespace SeedCommunity {
     /**
      *   property status: active
      *
-     *   display name: 'InitialTieCount'
+     *   display name: 'LoadedTimestamp'
      */
-    readonly initialTieCount: $PropType['integer'] | undefined;
+    readonly loadedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoadedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly loadedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SeedCategory'
-     */
-    readonly seedCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +94,15 @@ export namespace SeedCommunity {
     /**
      *   property status: active
      *
-     *   display name: 'SeedName'
+     *   display name: 'SourceFile'
      */
-    readonly seedName: $PropType['string'] | undefined;
+    readonly sourceFile: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitCount'
+     */
+    readonly unitCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +115,12 @@ export namespace SeedCommunity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationPassed'
+     */
+    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +151,8 @@ export interface SeedCommunity extends $ObjectTypeDefinition {
     strictProps: SeedCommunity.StrictProps;
     requiredProps: 'seedId';
     apiName: 'SeedCommunity';
-    description: 'A seed community record from data/seed-communities.kotoba.edn used to bootstrap the kumi graph.';
-    displayName: '種 — Seed Community';
+    description: 'A seed-data record loaded from data/seed-communities.kotoba.edn for bootstrapping the community graph.';
+    displayName: 'Seed Community';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface SeedCommunity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      seededUnits: $ObjectMetadata.Link<CommunityUnit, true>;
+      definedUnits: $ObjectMetadata.Link<CommunityUnit, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'seedId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,27 +205,21 @@ export interface SeedCommunity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InitialTieCount'
+       *   display name: 'LoadedTimestamp'
        */
-      initialTieCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      loadedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoadedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      loadedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SeedCategory'
-       */
-      seedCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +229,15 @@ export interface SeedCommunity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeedName'
+       *   display name: 'SourceFile'
        */
-      seedName: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceFile: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitCount'
+       */
+      unitCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +250,12 @@ export interface SeedCommunity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationPassed'
+       */
+      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.SeedCommunity';
     status: 'ACTIVE';

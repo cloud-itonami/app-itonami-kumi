@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace loadSeedCommunity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,28 +41,22 @@ export namespace loadSeedCommunity {
       nullable: false;
       type: 'string';
     };
-    initialTieCount: {
-      displayName: 'InitialTieCount';
+    loadedTimestamp: {
+      displayName: 'LoadedTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
-    };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    loadedAt: {
-      displayName: 'LoadedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
-    seedCategory: {
-      displayName: 'SeedCategory';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     seedId: {
@@ -65,11 +65,17 @@ export namespace loadSeedCommunity {
       nullable: false;
       type: 'string';
     };
-    seedName: {
-      displayName: 'SeedName';
+    sourceFile: {
+      displayName: 'SourceFile';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    unitCount: {
+      displayName: 'UnitCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,12 +89,20 @@ export namespace loadSeedCommunity {
       nullable: false;
       type: 'string';
     };
+    validationPassed: {
+      displayName: 'ValidationPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Load a seed community record from seed-communities.kotoba.edn into the graph bootstrap.
+   * Ingest a seed EDN file to bootstrap community units into the graph.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,27 +111,29 @@ export namespace loadSeedCommunity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly initialTieCount: ActionParam.PrimitiveType<'integer'>;
+    readonly loadedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly loadedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly seedCategory: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly seedId: ActionParam.PrimitiveType<'string'>;
 
-    readonly seedName: ActionParam.PrimitiveType<'string'>;
+    readonly sourceFile: ActionParam.PrimitiveType<'string'>;
+
+    readonly unitCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly validationPassed?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Load a seed community record from seed-communities.kotoba.edn into the graph bootstrap.
+     * Ingest a seed EDN file to bootstrap community units into the graph.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: loadSeedCommunity.Params,
@@ -132,29 +148,31 @@ export namespace loadSeedCommunity {
 }
 
 /**
- * Load a seed community record from seed-communities.kotoba.edn into the graph bootstrap.
+ * Ingest a seed EDN file to bootstrap community units into the graph.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} initialTieCount
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [loadedAt]
- * @param {ActionParam.PrimitiveType<"string">} seedCategory
+ * @param {ActionParam.PrimitiveType<"timestamp">} loadedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} seedId
- * @param {ActionParam.PrimitiveType<"string">} seedName
+ * @param {ActionParam.PrimitiveType<"string">} sourceFile
+ * @param {ActionParam.PrimitiveType<"integer">} unitCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [validationPassed]
  */
 export interface loadSeedCommunity extends ActionDefinition<loadSeedCommunity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'loadSeedCommunity';
-    description: 'Load a seed community record from seed-communities.kotoba.edn into the graph bootstrap.';
+    description: 'Ingest a seed EDN file to bootstrap community units into the graph.';
     displayName: 'Load Seed Community';
     modifiedEntities: {
       SeedCommunity: {

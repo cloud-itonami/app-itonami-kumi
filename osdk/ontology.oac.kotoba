@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kumi")
   (:iri-base "https://itonami.cloud/ns/kumi-community-graph#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kumi-community-graph/CommunityUnit
     (:extends [:kotoba/Resource])
-    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumi-community-graph/entityId)
-    (:required [:kumi-community-graph/entityId :kumi-community-graph/communityName :kumi-community-graph/communityCategory :kumi-community-graph/jurisdictionScope :kumi-community-graph/isExternal :kumi-community-graph/registeredAt :kumi-community-graph/tieId :kumi-community-graph/seedId])
-    (:invariant "isExternal must always be true; no individual-person identity may be stored on this object.")
-    (:meaning "Enforces that every CommunityUnit represents a collective organization or community, never an individual person."))
+    (:required [:kumi-community-graph/entityId :kumi-community-graph/unitName :kumi-community-graph/category :kumi-community-graph/isicCode :kumi-community-graph/registrationTimestamp :kumi-community-graph/activeFlag :kumi-community-graph/seedId :kumi-community-graph/snapshotId])
+    (:invariant "A CommunityUnit must never represent an individual person; it must always be an organizational or collective unit.")
+    (:meaning "governed-entity"))
 
   (class :kumi-community-graph/CommunityTie
     (:extends [:kotoba/Resource])
-    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumi-community-graph/tieId)
-    (:required [:kumi-community-graph/tieId :kumi-community-graph/tieType :kumi-community-graph/tieWeight :kumi-community-graph/tieDirection :kumi-community-graph/establishedAt :kumi-community-graph/isVerified :kumi-community-graph/entityId])
-    (:invariant "tieType must be one of: follows, depends-on, influences.")
-    (:meaning "Guarantees that every CommunityTie carries exactly one of the three allowed edge types."))
+    (:required [:kumi-community-graph/tieId :kumi-community-graph/tieType :kumi-community-graph/strength :kumi-community-graph/establishedTimestamp :kumi-community-graph/reciprocalFlag :kumi-community-graph/entityId])
+    (:invariant "Every CommunityTie must connect exactly two distinct CommunityUnit nodes and carry a valid tieType.")
+    (:meaning "relational-edge"))
 
   (class :kumi-community-graph/JunkanRegime
     (:extends [:kotoba/Resource])
-    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumi-community-graph/regimeId)
-    (:required [:kumi-community-graph/regimeId :kumi-community-graph/regimeLabel :kumi-community-graph/loopScore :kumi-community-graph/feedbackCount :kumi-community-graph/computedAt :kumi-community-graph/isTransitioning :kumi-community-graph/snapshotId])
-    (:invariant "computedAt is set once at creation; no property may be updated after initial write.")
-    (:meaning "Ensures that JunkanRegime records are read-only computed artifacts, never mutated after creation."))
+    (:required [:kumi-community-graph/regimeId :kumi-community-graph/regimeLabel :kumi-community-graph/loopScore :kumi-community-graph/computedTimestamp :kumi-community-graph/isStale :kumi-community-graph/entityId])
+    (:invariant "A JunkanRegime is read-only and must be recomputed when graph state changes; it is never manually edited.")
+    (:meaning "computed-observation"))
 
   (class :kumi-community-graph/KanameLeverageRead
     (:extends [:kotoba/Resource])
-    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumi-community-graph/leverageId)
-    (:required [:kumi-community-graph/leverageId :kumi-community-graph/leverageScore :kumi-community-graph/mirrorDepth :kumi-community-graph/influenceReach :kumi-community-graph/computedAt :kumi-community-graph/isCouncilGated :kumi-community-graph/snapshotId])
-    (:invariant "isCouncilGated must be true for all leverage reads until Council approval is recorded.")
-    (:meaning "Enforces that KanameLeverageRead access is gated by Council approval for R1+ domain-observatory membership."))
-
-  (class :kumi-community-graph/GraphSnapshot
-    (:extends [:kotoba/Resource])
-    (:implements [:kumi-community-graph/DomainGovernedArtifact])
-    (:primary-key :kumi-community-graph/snapshotId)
-    (:required [:kumi-community-graph/snapshotId :kumi-community-graph/snapshotTimestamp :kumi-community-graph/nodeCount :kumi-community-graph/edgeCount :kumi-community-graph/snapshotLabel])
-    (:invariant "nodeCount and edgeCount must reflect the graph state at snapshotTimestamp; no mutation after capture.")
-    (:meaning "Guarantees that GraphSnapshot records are immutable and internally consistent."))
+    (:required [:kumi-community-graph/leverageId :kumi-community-graph/leverageScore :kumi-community-graph/powerMirrorDepth :kumi-community-graph/computedTimestamp :kumi-community-graph/councilGated :kumi-community-graph/entityId])
+    (:invariant "A KanameLeverageRead is Council-gated for R1+ access and must be computed on read only.")
+    (:meaning "computed-observation"))
 
   (class :kumi-community-graph/SeedCommunity
     (:extends [:kotoba/Resource])
-    (:implements [:kumi-community-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumi-community-graph/seedId)
-    (:required [:kumi-community-graph/seedId :kumi-community-graph/seedName :kumi-community-graph/seedCategory :kumi-community-graph/initialTieCount :kumi-community-graph/loadedAt :kumi-community-graph/isActive])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A seed community record from data/seed-communities.kotoba.edn used to bootstrap the kumi graph."))
+    (:required [:kumi-community-graph/seedId :kumi-community-graph/sourceFile :kumi-community-graph/unitCount :kumi-community-graph/loadedTimestamp :kumi-community-graph/validationPassed])
+    (:invariant "A SeedCommunity must pass validation before its defined units are admitted to the live graph.")
+    (:meaning "bootstrap-record"))
 
-  (relation :kumi-community-graph/communityHasTie
+  (class :kumi-community-graph/GraphSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kumi-community-graph/snapshotId)
+    (:required [:kumi-community-graph/snapshotId :kumi-community-graph/nodeCount :kumi-community-graph/edgeCount :kumi-community-graph/capturedTimestamp :kumi-community-graph/digestHash])
+    (:invariant "A GraphSnapshot is immutable once captured and must carry a valid SHA-256 digest.")
+    (:meaning "audit-artifact"))
+
+  (relation :kumi-community-graph/communityUnitHasTie
     (:from :kumi-community-graph/CommunityUnit)
     (:to :kumi-community-graph/CommunityTie)
     (:foreign-key :kumi-community-graph/entityId))
 
-  (relation :kumi-community-graph/tieConnectsTo
-    (:from :kumi-community-graph/CommunityTie)
-    (:to :kumi-community-graph/CommunityUnit)
-    (:foreign-key :kumi-community-graph/tieId))
-
-  (relation :kumi-community-graph/graphYieldsRegime
-    (:from :kumi-community-graph/GraphSnapshot)
+  (relation :kumi-community-graph/communityUnitHasRegime
+    (:from :kumi-community-graph/CommunityUnit)
     (:to :kumi-community-graph/JunkanRegime)
-    (:foreign-key :kumi-community-graph/snapshotId))
+    (:foreign-key :kumi-community-graph/entityId))
 
-  (relation :kumi-community-graph/snapshotEnablesLeverage
-    (:from :kumi-community-graph/GraphSnapshot)
+  (relation :kumi-community-graph/communityUnitHasLeverage
+    (:from :kumi-community-graph/CommunityUnit)
     (:to :kumi-community-graph/KanameLeverageRead)
-    (:foreign-key :kumi-community-graph/snapshotId))
+    (:foreign-key :kumi-community-graph/entityId))
 
-  (relation :kumi-community-graph/seedPopulatesUnit
+  (relation :kumi-community-graph/seedCommunityDefinesUnit
     (:from :kumi-community-graph/SeedCommunity)
     (:to :kumi-community-graph/CommunityUnit)
     (:foreign-key :kumi-community-graph/seedId))
+
+  (relation :kumi-community-graph/graphSnapshotCapturesUnit
+    (:from :kumi-community-graph/GraphSnapshot)
+    (:to :kumi-community-graph/CommunityUnit)
+    (:foreign-key :kumi-community-graph/snapshotId))
+
+  (cross-relation :kumi-community-graph/kumiCommunityGraphToRepositoryAnchor
+    (:from :kumi-community-graph/CommunityUnit)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kumi-community-graph/repositoryAnchorId))
+
+  (cross-relation :kumi-community-graph/kumiCommunityGraphToCanonicalParent
+    (:from :kumi-community-graph/CommunityUnit)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kumi-community-graph/canonicalTargetId))
 
   (action :kumi-community-graph/register-community-unit
     (:target :kumi-community-graph/CommunityUnit)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new external community or organization unit as a node in the kumi graph."))
+    (:meaning "Create a new community unit node in the graph with category and ISIC classification."))
 
   (action :kumi-community-graph/establish-community-tie
     (:target :kumi-community-graph/CommunityTie)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a typed edge (follows, depends-on, or influences) between two community units."))
+    (:meaning "Create a typed edge (follows/depends-on/influences) between two community units."))
 
   (action :kumi-community-graph/compute-junkan-regime
     (:target :kumi-community-graph/JunkanRegime)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger a read-only computation of the junkan loop regime from the current graph state."))
+    (:meaning "Compute a loop-regime read (virtuous/vicious/neutral/transitioning) for a community subgraph."))
 
   (action :kumi-community-graph/generate-kaname-leverage
     (:target :kumi-community-graph/KanameLeverageRead)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Produce a kaname-compatible leverage read over the power-mirror lineage from the community graph."))
-
-  (action :kumi-community-graph/capture-graph-snapshot
-    (:target :kumi-community-graph/GraphSnapshot)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Take an immutable point-in-time snapshot of the kumi community-entity graph for audit and reproducibility."))
+    (:meaning "Produce a kaname-compatible leverage read over the power-mirror lineage for a community unit."))
 
   (action :kumi-community-graph/load-seed-community
     (:target :kumi-community-graph/SeedCommunity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Load a seed community record from seed-communities.kotoba.edn into the graph bootstrap."))
+    (:meaning "Ingest a seed EDN file to bootstrap community units into the graph."))
+
+  (action :kumi-community-graph/capture-graph-snapshot
+    (:target :kumi-community-graph/GraphSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Capture an immutable point-in-time snapshot of the full community-entity graph."))
 
 )

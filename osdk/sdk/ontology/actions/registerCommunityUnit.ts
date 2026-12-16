@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCommunityUnit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    communityCategory: {
-      displayName: 'CommunityCategory';
+    activeFlag: {
+      displayName: 'ActiveFlag';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    communityName: {
-      displayName: 'CommunityName';
+    category: {
+      displayName: 'Category';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,23 +59,29 @@ export namespace registerCommunityUnit {
       nullable: false;
       type: 'string';
     };
-    isExternal: {
-      displayName: 'IsExternal';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    jurisdictionScope: {
-      displayName: 'JurisdictionScope';
+    isicCode: {
+      displayName: 'IsicCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     seedId: {
       displayName: 'SeedId';
@@ -77,10 +89,16 @@ export namespace registerCommunityUnit {
       nullable: true;
       type: 'string';
     };
-    tieId: {
-      displayName: 'TieId';
+    snapshotId: {
+      displayName: 'SnapshotId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    unitName: {
+      displayName: 'UnitName';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,12 +116,14 @@ export namespace registerCommunityUnit {
   };
 
   /**
-   * Register a new external community or organization unit as a node in the kumi graph.
+   * Create a new community unit node in the graph with category and ISIC classification.
    */
   export interface Params {
-    readonly communityCategory: ActionParam.PrimitiveType<'string'>;
+    readonly activeFlag?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly communityName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly category: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -115,15 +135,19 @@ export namespace registerCommunityUnit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isExternal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isicCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionScope: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly seedId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tieId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly snapshotId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unitName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +157,7 @@ export namespace registerCommunityUnit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new external community or organization unit as a node in the kumi graph.
+     * Create a new community unit node in the graph with category and ISIC classification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCommunityUnit.Params,
@@ -148,31 +172,34 @@ export namespace registerCommunityUnit {
 }
 
 /**
- * Register a new external community or organization unit as a node in the kumi graph.
+ * Create a new community unit node in the graph with category and ISIC classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} communityCategory
- * @param {ActionParam.PrimitiveType<"string">} communityName
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeFlag]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} category
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isExternal]
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionScope
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} isicCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [seedId]
- * @param {ActionParam.PrimitiveType<"string">} [tieId]
+ * @param {ActionParam.PrimitiveType<"string">} [snapshotId]
+ * @param {ActionParam.PrimitiveType<"string">} unitName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerCommunityUnit extends ActionDefinition<registerCommunityUnit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCommunityUnit';
-    description: 'Register a new external community or organization unit as a node in the kumi graph.';
+    description: 'Create a new community unit node in the graph with category and ISIC classification.';
     displayName: 'Register Community Unit';
     modifiedEntities: {
       CommunityUnit: {

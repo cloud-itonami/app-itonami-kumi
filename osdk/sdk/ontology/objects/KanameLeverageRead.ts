@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GraphSnapshot } from './GraphSnapshot.js';
+import type { CommunityUnit } from './CommunityUnit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,45 @@ import type {
 
 export namespace KanameLeverageRead {
   export type PropertyKeys =
-    | 'computedAt'
+    | 'canonicalTargetId'
+    | 'computedTimestamp'
+    | 'councilGated'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'influenceReach'
-    | 'isCouncilGated'
     | 'leverageId'
     | 'leverageScore'
-    | 'mirrorDepth'
-    | 'snapshotId'
+    | 'ontologyVerificationState'
+    | 'powerMirrorDepth'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceSnapshot: $SingleLinkAccessor<GraphSnapshot>;
+    readonly subjectUnit: $SingleLinkAccessor<CommunityUnit>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedTimestamp'
+     */
+    readonly computedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CouncilGated'
+     */
+    readonly councilGated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +71,12 @@ export namespace KanameLeverageRead {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,18 +86,6 @@ export namespace KanameLeverageRead {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'InfluenceReach'
-     */
-    readonly influenceReach: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsCouncilGated'
-     */
-    readonly isCouncilGated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +101,21 @@ export namespace KanameLeverageRead {
     /**
      *   property status: active
      *
-     *   display name: 'MirrorDepth'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mirrorDepth: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'PowerMirrorDepth'
      */
-    readonly snapshotId: $PropType['string'] | undefined;
+    readonly powerMirrorDepth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +158,8 @@ export interface KanameLeverageRead extends $ObjectTypeDefinition {
     strictProps: KanameLeverageRead.StrictProps;
     requiredProps: 'leverageId';
     apiName: 'KanameLeverageRead';
-    description: 'A kaname-compatible leverage read over the power-mirror lineage, computed on read only from the kumi community graph.';
-    displayName: '要 — Kaname Leverage Read';
+    description: 'A kaname-compatible leverage read over the power-mirror lineage, computed on read only for a community unit.';
+    displayName: 'Kaname 要 Leverage Read';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface KanameLeverageRead extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSnapshot: $ObjectMetadata.Link<GraphSnapshot, false>;
+      subjectUnit: $ObjectMetadata.Link<CommunityUnit, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'leverageId';
@@ -168,9 +182,21 @@ export interface KanameLeverageRead extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedTimestamp'
+       */
+      computedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CouncilGated'
+       */
+      councilGated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +212,12 @@ export interface KanameLeverageRead extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -195,18 +227,6 @@ export interface KanameLeverageRead extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'InfluenceReach'
-       */
-      influenceReach: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsCouncilGated'
-       */
-      isCouncilGated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +242,21 @@ export interface KanameLeverageRead extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MirrorDepth'
+       *   display name: 'OntologyVerificationState'
        */
-      mirrorDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'PowerMirrorDepth'
        */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      powerMirrorDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

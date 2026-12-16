@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GraphSnapshot } from './GraphSnapshot.js';
+import type { CommunityUnit } from './CommunityUnit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,39 @@ import type {
 
 export namespace JunkanRegime {
   export type PropertyKeys =
-    | 'computedAt'
+    | 'canonicalTargetId'
+    | 'computedTimestamp'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'feedbackCount'
     | 'governanceStatus'
-    | 'isTransitioning'
+    | 'isStale'
     | 'loopScore'
+    | 'ontologyVerificationState'
     | 'regimeId'
     | 'regimeLabel'
-    | 'snapshotId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceSnapshot: $SingleLinkAccessor<GraphSnapshot>;
+    readonly subjectUnit: $SingleLinkAccessor<CommunityUnit>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedTimestamp'
+     */
+    readonly computedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +65,15 @@ export namespace JunkanRegime {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FeedbackCount'
+     *   display name: 'ExecutionMode'
      */
-    readonly feedbackCount: $PropType['integer'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +83,21 @@ export namespace JunkanRegime {
     /**
      *   property status: active
      *
-     *   display name: 'IsTransitioning'
+     *   display name: 'IsStale'
      */
-    readonly isTransitioning: $PropType['boolean'] | undefined;
+    readonly isStale: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LoopScore'
      */
     readonly loopScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +113,9 @@ export namespace JunkanRegime {
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly snapshotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +158,8 @@ export interface JunkanRegime extends $ObjectTypeDefinition {
     strictProps: JunkanRegime.StrictProps;
     requiredProps: 'regimeId';
     apiName: 'JunkanRegime';
-    description: 'A computed read-only regime classification (好循環 virtuous, 悪循環 vicious, neutral, or transitioning) derived from the aggregate stock/flow dynamics of connected community units.';
-    displayName: '循環 — Junkan Loop Regime';
+    description: 'Computed loop-regime read for a community subgraph: virtuous (好循環), vicious (悪循環), neutral, or transitioning.';
+    displayName: 'Junkan 循環 Regime';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface JunkanRegime extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSnapshot: $ObjectMetadata.Link<GraphSnapshot, false>;
+      subjectUnit: $ObjectMetadata.Link<CommunityUnit, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'regimeId';
@@ -168,9 +182,15 @@ export interface JunkanRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedTimestamp'
+       */
+      computedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +206,15 @@ export interface JunkanRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FeedbackCount'
+       *   display name: 'ExecutionMode'
        */
-      feedbackCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +224,21 @@ export interface JunkanRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTransitioning'
+       *   display name: 'IsStale'
        */
-      isTransitioning: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isStale: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LoopScore'
        */
       loopScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +254,9 @@ export interface JunkanRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
